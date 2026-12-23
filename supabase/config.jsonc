@@ -494,5 +494,37 @@
       // and column/key alignment. Set to "null" to emit raw, unformatted SQL.
       // "format_options": "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}",
     }
+  },
+
+  "functions": {
+    "ping": {
+      "enabled": true,
+      // Public endpoint: called without a JWT.
+      "verify_jwt": false,
+      "import_map": "./functions/ping/deno.json",
+      "entrypoint": "./functions/ping/index.ts"
+    },
+    "health": {
+      "enabled": true,
+      // Public endpoint: called without a JWT.
+      "verify_jwt": false,
+      "import_map": "./functions/health/deno.json",
+      "entrypoint": "./functions/health/index.ts"
+    },
+    "telegram-bot-startup": {
+      "enabled": true,
+      // Public endpoint: called without a JWT.
+      "verify_jwt": false,
+      "import_map": "./functions/telegram-bot-startup/deno.json",
+      "entrypoint": "./functions/telegram-bot-startup/index.ts"
+    },
+    "telegram-webhook": {
+      "enabled": true,
+      // Telegram sends no JWT: the function checks the webhook secret itself.
+      "verify_jwt": false,
+      "import_map": "./functions/telegram-webhook/deno.json",
+      "entrypoint": "./functions/telegram-webhook/index.ts",
+      "static_files": ["./assets/zogzog-sounds/*"]
+    }
   }
 }
