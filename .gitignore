@@ -1,1 +1,5 @@
 .env
+.env.local
+# Локальное состояние Supabase CLI (в start-secrets лежат секреты)
+supabase/.branches/
+supabase/.temp/start-secrets/
