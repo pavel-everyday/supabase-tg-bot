@@ -1,0 +1,24 @@
+{
+  "tasks": {
+    "start": {
+      "description": "1. Поднять локальный Supabase: только функции + Studio с логами (http://localhost:54323). Нужен Docker",
+      "command": "supabase start -x gotrue,realtime,storage-api,imgproxy,mailpit,postgrest,supavisor"
+    },
+    "serve": {
+      "description": "2. Запустить функции с переменными из .env.local (держать терминал открытым)",
+      "command": "supabase functions serve --env-file .env.local"
+    },
+    "ping": {
+      "description": "3. Проверить, что функции отвечают",
+      "command": "curl -sS -f http://localhost:54321/functions/v1/ping"
+    },
+    "tunnel": {
+      "description": "4. Открыть публичный HTTPS-адрес для Telegram (держать терминал открытым). Адрес каждый раз новый: вписать его в WEBHOOK_URL в .env.local",
+      "command": "cloudflared tunnel --url http://localhost:54321"
+    },
+    "stop": {
+      "description": "Остановить локальный Supabase",
+      "command": "supabase stop"
+    }
+  }
+}
