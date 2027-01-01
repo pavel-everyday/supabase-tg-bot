@@ -1,15 +1,15 @@
 {
   "tasks": {
-    "dev": {
+    "dev:start": {
       "description": "ВСЁ ОДНОЙ КОМАНДОЙ: Supabase + туннель (уже запущенный переиспользуется) + вебхук + функции с логами. Нужен Docker. Ctrl+C останавливает только функции",
       "command": "deno task start && deno task tunnel:up && (deno task webhook & deno task serve)"
     },
     "dev:debug": {
-      "description": "То же, что dev, но с отладкой в Chrome: chrome://inspect, адрес localhost:8083. Функция появится там после первого запроса к ней",
+      "description": "То же, что dev:start, но с отладкой в Chrome: chrome://inspect, адрес localhost:8083. Функция появится там после первого запроса к ней",
       "command": "deno task start && deno task tunnel:up && (deno task webhook & deno task serve:debug)"
     },
     "stop": {
-      "description": "Остановить локальный Supabase. Туннель продолжает работать: его адрес пригодится при следующем dev",
+      "description": "Остановить локальный Supabase. Туннель продолжает работать: его адрес пригодится при следующем dev:start",
       "command": "supabase stop"
     },
     "tunnel:up": {
@@ -21,11 +21,11 @@
       "command": "deno run --allow-read --allow-write --allow-run scripts/tunnel.ts down"
     },
     "start": {
-      "description": "Шаг dev: поднять локальный Supabase: только функции + Studio с логами (http://localhost:54323). Нужен Docker",
+      "description": "Шаг dev:start: поднять локальный Supabase: только функции + Studio с логами (http://localhost:54323). Нужен Docker",
       "command": "supabase start -x gotrue,realtime,storage-api,imgproxy,mailpit,postgrest,supavisor"
     },
     "serve": {
-      "description": "Шаг dev: запустить функции с переменными из .env.local (держать терминал открытым)",
+      "description": "Шаг dev:start: запустить функции с переменными из .env.local (держать терминал открытым)",
       "command": "supabase functions serve --env-file .env.local"
     },
     "serve:debug": {
@@ -33,7 +33,7 @@
       "command": "supabase functions serve --env-file .env.local --inspect-mode run"
     },
     "webhook": {
-      "description": "Шаг dev: сообщить Telegram адрес из WEBHOOK_URL и меню команд. Повторяет, пока функции не запустятся",
+      "description": "Шаг dev:start: сообщить Telegram адрес из WEBHOOK_URL и меню команд. Повторяет, пока функции не запустятся",
       "command": "curl -sS -f --retry 15 --retry-delay 3 --retry-all-errors http://localhost:54321/functions/v1/telegram-bot-startup"
     },
     "ping": {
