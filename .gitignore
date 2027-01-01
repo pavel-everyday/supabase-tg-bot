@@ -1,5 +1,9 @@
 .env
 .env.local
+.env.production
 # Локальное состояние Supabase CLI (в start-secrets лежат секреты)
 supabase/.branches/
 supabase/.temp/start-secrets/
+
+# Состояние туннеля (PID и лог)
+.dev/

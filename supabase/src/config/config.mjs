@@ -1,13 +1,13 @@
 // ─── CONFIG (не слой) ─────────────────────────────────────────
 // Единственное место, где читаем настройки из process.env. Любой слой может импортировать.
-// .env грузит Node до запуска кода (флаг --env-file в package.json), поэтому читаем сразу при импорте.
+// Переменные задаёт Supabase до запуска кода (локально — .env.local, в облаке — Supabase Secrets), поэтому читаем сразу при импорте.
 // Все значения обязательны, кроме OPTIONAL: нет значения → падаем при старте.
 // GEOAPIFY_API_KEY необязателен (spec 03-pharmacy NFR-4): без него бот работает, /pharmacy отвечает «сервис недоступен»
 const OPTIONAL = ['GEOAPIFY_API_KEY'];
 
 function read(name) {
   const value = process.env[name];
-  if (!value && !OPTIONAL.includes(name)) throw new Error(`${name} не задан в .env`);
+  if (!value && !OPTIONAL.includes(name)) throw new Error(`${name} не задан: локально — .env.local, в облаке — Supabase Secrets`);
   return value;
 }
 
