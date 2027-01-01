@@ -1,24 +1,44 @@
 {
   "tasks": {
+    "dev": {
+      "description": "ВСЁ ОДНОЙ КОМАНДОЙ: Supabase + туннель (уже запущенный переиспользуется) + вебхук + функции с логами. Нужен Docker. Ctrl+C останавливает только функции",
+      "command": "deno task start && deno task tunnel:up && (deno task webhook & deno task serve)"
+    },
+    "dev:debug": {
+      "description": "То же, что dev, но с отладкой в Chrome: chrome://inspect, адрес localhost:8083. Функция появится там после первого запроса к ней",
+      "command": "deno task start && deno task tunnel:up && (deno task webhook & deno task serve:debug)"
+    },
+    "stop": {
+      "description": "Остановить локальный Supabase. Туннель продолжает работать: его адрес пригодится при следующем dev",
+      "command": "supabase stop"
+    },
+    "tunnel:up": {
+      "description": "Поднять туннель в фоне и вписать его адрес в WEBHOOK_URL в .env.local. Если уже работает, новый не создаёт",
+      "command": "deno run --allow-read --allow-write --allow-run scripts/tunnel.ts up"
+    },
+    "tunnel:down": {
+      "description": "Остановить туннель. Не делать часто: Cloudflare ограничивает создание новых туннелей",
+      "command": "deno run --allow-read --allow-write --allow-run scripts/tunnel.ts down"
+    },
     "start": {
-      "description": "1. Поднять локальный Supabase: только функции + Studio с логами (http://localhost:54323). Нужен Docker",
+      "description": "Шаг dev: поднять локальный Supabase: только функции + Studio с логами (http://localhost:54323). Нужен Docker",
       "command": "supabase start -x gotrue,realtime,storage-api,imgproxy,mailpit,postgrest,supavisor"
     },
     "serve": {
-      "description": "2. Запустить функции с переменными из .env.local (держать терминал открытым)",
+      "description": "Шаг dev: запустить функции с переменными из .env.local (держать терминал открытым)",
       "command": "supabase functions serve --env-file .env.local"
     },
+    "serve:debug": {
+      "description": "Шаг dev:debug: то же, что serve, но с отладчиком на порту 8083",
+      "command": "supabase functions serve --env-file .env.local --inspect-mode run"
+    },
+    "webhook": {
+      "description": "Шаг dev: сообщить Telegram адрес из WEBHOOK_URL и меню команд. Повторяет, пока функции не запустятся",
+      "command": "curl -sS -f --retry 15 --retry-delay 3 --retry-all-errors http://localhost:54321/functions/v1/telegram-bot-startup"
+    },
     "ping": {
-      "description": "3. Проверить, что функции отвечают",
+      "description": "Проверить, что функции отвечают",
       "command": "curl -sS -f http://localhost:54321/functions/v1/ping"
-    },
-    "tunnel": {
-      "description": "4. Открыть публичный HTTPS-адрес для Telegram (держать терминал открытым). Адрес каждый раз новый: вписать его в WEBHOOK_URL в .env.local",
-      "command": "cloudflared tunnel --url http://localhost:54321"
-    },
-    "stop": {
-      "description": "Остановить локальный Supabase",
-      "command": "supabase stop"
     }
   }
 }

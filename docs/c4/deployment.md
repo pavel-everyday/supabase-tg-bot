@@ -10,7 +10,7 @@ flowchart TB
 
     subgraph devMachine["Компьютер разработчика [macOS]"]
         source["<b>Репозиторий</b><br/><small>[supabase/]</small><br/><small>functions, src, assets, config.jsonc</small>"]
-        envFile[("<b>.env</b><br/><small>[Файл, не в git]</small><br/><small>Исходные значения секретов</small>")]
+        envFile[("<b>.env.production</b><br/><small>[Файл, не в git]</small><br/><small>Исходные значения секретов</small>")]
         cli["<b>Supabase CLI</b><br/><small>[supabase functions deploy]</small>"]
         docker["<b>Docker</b><br/><small>[Сборка функций]</small><br/><small>Без него звуки не попадут в деплой</small>"]
     end
@@ -66,7 +66,7 @@ flowchart TB
 
 ## Порядок деплоя
 1. Запустить Docker. Без него CLI собирает функции на сервере, и `static_files` (звуки) в деплой не попадают.
-2. Секреты: `supabase secrets set --env-file .env`. Файл `.env` и Supabase Secrets не связаны: поменял ключ в одном месте — обнови в другом.
+2. Секреты: `supabase secrets set --env-file .env.production`. `.env.local` не подходит: в нём `WEBHOOK_URL` локального туннеля. Файл `.env.production` и Supabase Secrets не связаны: поменял ключ в одном месте — обнови в другом.
 3. `supabase functions deploy`
 4. Проверить: `GET /functions/v1/ping`
 5. Если поменялись адрес, секрет вебхука или меню команд: `GET /functions/v1/telegram-bot-startup`
