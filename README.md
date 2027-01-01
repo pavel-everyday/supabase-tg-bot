@@ -60,12 +60,12 @@ docs/c4/              архитектура
    ```
 3. Запустить Docker, затем:
    ```sh
-   deno task dev
+   deno task dev:start
    ```
 4. Написать боту `/start`.
 
 ```
-deno task dev
+deno task dev:start
   ├─ start       Supabase в Docker
   ├─ tunnel:up   публичный адрес → WEBHOOK_URL в .env.local
   ├─ webhook     сообщает адрес Telegram
@@ -74,7 +74,7 @@ deno task dev
 
 | Команда | Что делает |
 |---|---|
-| `deno task dev` | Запустить всё |
+| `deno task dev:start` | Запустить всё |
 | `deno task dev:debug` | То же, но с отладчиком |
 | `Ctrl+C` | Остановить только функции ⚠️ |
 | `deno task stop` | Остановить Supabase, туннель продолжит работать |
